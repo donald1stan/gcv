@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user profile information, theme preferences, and subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "User's unique ID from Firebase Auth" },
+        "name": { "type": "string", "description": "Display name" },
+        "username": { "type": "string", "description": "Unique username for public profile URL" },
+        "bio": { "type": "string", "description": "Short biography" },
+        "professionalTitle": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" }, "description": "List of skills" },
+        "education": { "type": "string", "description": "Education details" },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "github": { "type": "string" },
+            "twitter": { "type": "string" },
+            "linkedin": { "type": "string" },
+            "website": { "type": "string" },
+            "instagram": { "type": "string" }
+          }
+        },
+        "profileImage": { "type": "string", "description": "URL to profile image in Storage" },
+        "portfolioImages": { "type": "array", "items": { "type": "string" }, "description": "URLs to portfolio images" },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "backgroundColor": { "type": "string" },
+            "textColor": { "type": "string" },
+            "accentColor": { "type": "string" }
+          }
+        },
+        "subscriptionTier": { "type": "string", "enum": ["free", "basic", "professional", "business"] },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "banned"] }
+      },
+      "required": ["uid", "name", "username"]
+    },
+    "CV": {
+      "title": "CV",
+      "description": "Stores user's CV data tailored to a specific country.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "country": { "type": "string" },
+        "personalInfo": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "title": { "type": "string" },
+            "profileImage": { "type": "string" }
+          }
+        },
+        "summary": { "type": "string" },
+        "experience": { "type": "string" },
+        "education": { "type": "string" },
+        "projects": { "type": "string" },
+        "languages": { "type": "string" },
+        "references": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "country", "personalInfo"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Stores user's invoice data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "billFrom": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string" },
+            "accountNumber": { "type": "string" },
+            "bankName": { "type": "string" },
+            "logo": { "type": "string" }
+          }
+        },
+        "billTo": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string" }
+          }
+        },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "total": { "type": "number" },
+        "notes": { "type": "string" },
+        "terms": { "type": "string" },
+        "barcodeType": { "type": "string" },
+        "barcodeValue": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "deleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "billFrom", "billTo", "items", "total"]
+    },
+    "RecoveryRequest": {
+      "title": "Recovery Request",
+      "description": "Stores a request from a user to recover a lost or deleted document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "userEmail", "userName", "message", "status", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "Stores a chat session between a user and the admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "unreadCount": { "type": "number" }
+      },
+      "required": ["userId", "userName", "userEmail"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Stores a single message in a chat session.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "createdAt"]
+    },
+    "Advert": {
+      "title": "Advert",
+      "description": "Stores advertisement and product data for the global carousel.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "link": { "type": "string" },
+        "isProduct": { "type": "boolean" },
+        "productPrice": { "type": "string" },
+        "productDetails": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "url", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Stores a notification for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "message", "type", "read", "createdAt"]
+    },
+    "QRCode": {
+      "title": "QR Code",
+      "description": "Stores a generated QR code or barcode for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "type": { "type": "string", "enum": ["qr", "barcode"] },
+        "qrType": { "type": "string" },
+        "value": { "type": "string" },
+        "customization": {
+          "type": "object",
+          "properties": {
+            "fgColor": { "type": "string" },
+            "bgColor": { "type": "string" },
+            "qrImage": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "value", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/usernames/{username}": {
+      "schema": "UsernameMap",
+      "description": "Mapping from username to user ID"
+    },
+    "/cvs/{cvId}": {
+      "schema": "CV",
+      "description": "User's CVs"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "User's invoices"
+    },
+    "/chats/{userId}": {
+      "schema": "ChatSession",
+      "description": "Chat sessions between users and admin"
+    },
+    "/chats/{userId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a chat session"
+    },
+    "/adverts/{advertId}": {
+      "schema": "Advert",
+      "description": "Advertisement carousel items"
+    },
+    "/recovery_requests/{requestId}": {
+      "schema": "RecoveryRequest",
+      "description": "User requests for document recovery"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "/qr_codes/{qrId}": {
+      "schema": "QRCode",
+      "description": "User's saved QR codes and barcodes"
+    }
+  }
+}
